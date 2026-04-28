@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "Knowquest API",
+    "description": "Knowquest 问答平台 REST API Postman 集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Questions",
+      "item": [
+        {
+          "name": "Get All Questions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/questions"
+          }
+        },
+        {
+          "name": "Get Question by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/questions/q001"
+          }
+        },
+        {
+          "name": "Create Question",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"如何在 Java 中实现依赖注入？\",\n  \"content\": \"我想了解 Java 中依赖注入的实现方式和最佳实践。\"\n}"
+            },
+            "url": "{{baseUrl}}/questions"
+          }
+        },
+        {
+          "name": "Update Question",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"更新后的问题标题\",\n  \"content\": \"更新后的问题内容\"\n}"
+            },
+            "url": "{{baseUrl}}/questions/q001"
+          }
+        },
+        {
+          "name": "Delete Question",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/questions/q001"
+          }
+        },
+        {
+          "name": "Get Answers by Question ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/questions/q001/answers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Answers",
+      "item": [
+        {
+          "name": "Get All Answers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/answers"
+          }
+        },
+        {
+          "name": "Get Answer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/answers/a001"
+          }
+        },
+        {
+          "name": "Create Answer",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionId\": \"q001\",\n  \"content\": \"这是一个示例答案，详细解释了问题的解决方案。\"\n}"
+            },
+            "url": "{{baseUrl}}/answers"
+          }
+        },
+        {
+          "name": "Accept Answer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/answers/a001/accept"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/u001"
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"new_user\",\n  \"email\": \"newuser@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "Get User Questions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/u001/questions"
+          }
+        },
+        {
+          "name": "Get User Answers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/u001/answers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        {
+          "name": "Get All Tags",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tags"
+          }
+        },
+        {
+          "name": "Get Tag by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tags/t001"
+          }
+        },
+        {
+          "name": "Create Tag",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"spring-boot\",\n  \"description\": \"Spring Boot 框架相关\"\n}"
+            },
+            "url": "{{baseUrl}}/tags"
+          }
+        },
+        {
+          "name": "Get Questions by Tag",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tags/java/questions"
+          }
+        }
+      ]
+    }
+  ]
+}
