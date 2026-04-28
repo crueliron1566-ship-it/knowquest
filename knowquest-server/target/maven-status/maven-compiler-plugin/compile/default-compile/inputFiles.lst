@@ -1,0 +1,14 @@
+/workspace/knowquest-server/src/main/java/com/knowquest/model/Question.java
+/workspace/knowquest-server/src/main/java/com/knowquest/model/Answer.java
+/workspace/knowquest-server/src/main/java/com/knowquest/controller/QuestionResource.java
+/workspace/knowquest-server/src/main/java/com/knowquest/config/KnowquestApplication.java
+/workspace/knowquest-server/src/main/java/com/knowquest/model/Tag.java
+/workspace/knowquest-server/src/main/java/com/knowquest/controller/TagResource.java
+/workspace/knowquest-server/src/main/java/com/knowquest/database/DatabaseManager.java
+/workspace/knowquest-server/src/main/java/com/knowquest/model/Vote.java
+/workspace/knowquest-server/src/main/java/com/knowquest/model/ApiResponse.java
+/workspace/knowquest-server/src/main/java/com/knowquest/model/User.java
+/workspace/knowquest-server/src/main/java/com/knowquest/controller/UserResource.java
+/workspace/knowquest-server/src/main/java/com/knowquest/model/Comment.java
+/workspace/knowquest-server/src/main/java/com/knowquest/controller/AnswerResource.java
+/workspace/knowquest-server/src/main/java/com/knowquest/config/CorsFilter.java

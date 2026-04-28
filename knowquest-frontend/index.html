@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowquest 问答平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部导航 -->
+        <header class="header">
+            <h1 class="logo">📚 Knowquest</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="home">首页</button>
+                <button class="nav-btn" data-view="questions">问题列表</button>
+                <button class="nav-btn" data-view="ask">提问</button>
+                <button class="nav-btn" data-view="users">用户</button>
+                <button class="nav-btn" data-view="tags">标签</button>
+            </nav>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 首页视图 -->
+            <section id="home-view" class="view active">
+                <div class="welcome-banner">
+                    <h2>欢迎来到 Knowquest 知识问答平台</h2>
+                    <p>探索知识，分享智慧，共同成长</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="total-questions">0</h3>
+                        <p>总问题数</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-answers">0</h3>
+                        <p>总答案数</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-users">0</h3>
+                        <p>注册用户</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-tags">0</h3>
+                        <p>热门标签</p>
+                    </div>
+                </div>
+                <div class="recent-questions">
+                    <h3>最新问题</h3>
+                    <div id="recent-questions-list"></div>
+                </div>
+            </section>
+
+            <!-- 问题列表视图 -->
+            <section id="questions-view" class="view">
+                <div class="view-header">
+                    <h2>问题列表</h2>
+                    <div class="search-box">
+                        <input type="text" id="question-search" placeholder="搜索问题...">
+                        <button onclick="searchQuestions()">搜索</button>
+                    </div>
+                </div>
+                <div id="questions-list" class="questions-list"></div>
+            </section>
+
+            <!-- 提问视图 -->
+            <section id="ask-view" class="view">
+                <div class="form-container">
+                    <h2>提出新问题</h2>
+                    <form id="ask-form" onsubmit="submitQuestion(event)">
+                        <div class="form-group">
+                            <label for="question-title">问题标题 *</label>
+                            <input type="text" id="question-title" required placeholder="简明扼要地描述你的问题">
+                        </div>
+                        <div class="form-group">
+                            <label for="question-content">问题详情 *</label>
+                            <textarea id="question-content" required rows="6" placeholder="详细描述你的问题，包括相关背景和已尝试的解决方案"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="question-tags">标签</label>
+                            <input type="text" id="question-tags" placeholder="用逗号分隔多个标签，如：java, spring, rest">
+                        </div>
+                        <div class="form-group">
+                            <label for="question-author">作者名 *</label>
+                            <input type="text" id="question-author" required placeholder="你的名字或昵称">
+                        </div>
+                        <button type="submit" class="btn-primary">发布问题</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 问题详情视图 -->
+            <section id="question-detail-view" class="view">
+                <button class="back-btn" onclick="switchView('questions')">← 返回问题列表</button>
+                <div id="question-detail"></div>
+                <div class="answers-section">
+                    <h3>回答 (<span id="answer-count">0</span>)</h3>
+                    <div id="answers-list"></div>
+                    <div class="add-answer">
+                        <h4>提交你的答案</h4>
+                        <form onsubmit="submitAnswer(event)">
+                            <input type="hidden" id="answer-question-id">
+                            <div class="form-group">
+                                <label for="answer-content">答案内容 *</label>
+                                <textarea id="answer-content" required rows="5" placeholder="详细解答问题..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="answer-author">作者名 *</label>
+                                <input type="text" id="answer-author" required placeholder="你的名字或昵称">
+                            </div>
+                            <button type="submit" class="btn-primary">提交答案</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 用户视图 -->
+            <section id="users-view" class="view">
+                <div class="view-header">
+                    <h2>用户列表</h2>
+                    <button class="btn-primary" onclick="showCreateUserForm()">+ 新用户</button>
+                </div>
+                <div id="users-list" class="users-list"></div>
+                <div id="create-user-form" class="form-container" style="display:none;">
+                    <h3>创建新用户</h3>
+                    <form onsubmit="submitUser(event)">
+                        <div class="form-group">
+                            <label for="user-username">用户名 *</label>
+                            <input type="text" id="user-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-email">邮箱</label>
+                            <input type="email" id="user-email">
+                        </div>
+                        <button type="submit" class="btn-primary">创建用户</button>
+                        <button type="button" class="btn-secondary" onclick="hideCreateUserForm()">取消</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 标签视图 -->
+            <section id="tags-view" class="view">
+                <div class="view-header">
+                    <h2>标签列表</h2>
+                    <button class="btn-primary" onclick="showCreateTagForm()">+ 新标签</button>
+                </div>
+                <div id="tags-list" class="tags-list"></div>
+                <div id="create-tag-form" class="form-container" style="display:none;">
+                    <h3>创建新标签</h3>
+                    <form onsubmit="submitTag(event)">
+                        <div class="form-group">
+                            <label for="tag-name">标签名 *</label>
+                            <input type="text" id="tag-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tag-description">描述</label>
+                            <textarea id="tag-description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">创建标签</button>
+                        <button type="button" class="btn-secondary" onclick="hideCreateTagForm()">取消</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2024 Knowquest 问答平台 | 基于 RESTful API 构建</p>
+        </footer>
+    </div>
+
+    <!-- 提示消息 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

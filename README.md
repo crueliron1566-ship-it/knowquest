@@ -290,44 +290,31 @@ mvn exec:java -Dexec.mainClass="com.knowquest.client.KnowquestClient"
 
 ## 数据库设计
 
-### ER 图
+
+## 项目结构
 
 ```
-+----------+       +----------+       +----------+
-|  User    |       | Question |       |  Answer  |
-+----------+       +----------+       +----------+
-| id       |<------| authorId |       | questionId|----->| Question |
-| username |       | id       |<------| id       |       +----------+
-| email    |       | title    |       | authorId |----->| User     |
-| reputation|      | content  |       | content  |
-+----------+       | status   |       | votes    |
-      ^            | createdAt|       | isAccepted|
-      |            +----------+       +----------+
-      |                  |                  |
-      |                  |                  |
-      v                  v                  v
-+----------+       +----------+       +----------+
-|  Vote    |       |   Tag    |       | Comment  |
-+----------+       +----------+       +----------+
-| id       |       | id       |       | id       |
-| targetType|      | name     |       | targetType|
-| targetId |       | description|     | targetId |
-| userId   |----->| questionCount|   | content  |
-| value    |       +----------+       | authorId |
-+----------+            ^             | createdAt|
-                      |               +----------+
-                      |
-               +-------------+
-               | QuestionTag |
-               +-------------+
-               | questionId  |
-               | tagId       |
-               +-------------+
+/workspace/
+├── README.md                    # 主项目文档
+├── docs/                        # 文档目录
+│   ├── knowquest.postman_collection.json
+│   └── openapi.yaml
+├── knowquest-server/            # 后端服务
+│   ├── pom.xml
+│   └── src/main/java/com/knowquest/
+│       ├── config/              # 配置类
+│       ├── controller/          # REST 资源控制器
+│       ├── model/               # 数据模型
+│       └── database/            # 数据库管理
+├── knowquest-client/            # Java 客户端
+│   ├── pom.xml
+│   └── src/main/java/com/knowquest/client/
+└── knowquest-frontend/          # 前端网页（新增）
+    ├── index.html               # 主页面
+    ├── styles.css               # 样式文件
+    ├── app.js                   # 应用逻辑
+    └── README.md                # 前端使用说明
 ```
-
-### SQL 建表语句
-
-详见 `src/main/resources/schema.sql`
 
 ---
 

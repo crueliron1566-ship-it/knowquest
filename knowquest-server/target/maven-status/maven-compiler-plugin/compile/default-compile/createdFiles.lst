@@ -1,0 +1,14 @@
+com/knowquest/controller/UserResource.class
+com/knowquest/config/KnowquestApplication.class
+com/knowquest/model/Answer.class
+com/knowquest/model/Tag.class
+com/knowquest/controller/TagResource.class
+com/knowquest/controller/AnswerResource.class
+com/knowquest/model/Comment.class
+com/knowquest/controller/QuestionResource.class
+com/knowquest/model/Question.class
+com/knowquest/model/Vote.class
+com/knowquest/config/CorsFilter.class
+com/knowquest/model/ApiResponse.class
+com/knowquest/model/User.class
+com/knowquest/database/DatabaseManager.class
